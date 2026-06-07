@@ -1,0 +1,25 @@
+name: Daily AI Wiki Digest
+
+on:
+  schedule:
+    # 07:00 Europe/Berlin = 05:00 UTC (winter) / 06:00 UTC (summer)
+    # Split into two triggers so it fires at 07:00 local year-round:
+    - cron: "0 5 * 11,12,1,2,3 *"   # CET (UTC+1): Nov–Mar
+    - cron: "0 6 * 4,5,6,7,8,9,10 *" # CEST (UTC+2): Apr–Oct
+  workflow_dispatch: {}               # allow manual "Run workflow" from GitHub UI
+
+jobs:
+  digest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Run digest
+        env:
+          WIKI_USER: ${{ secrets.WIKI_USER }}
+          WIKI_PASS: ${{ secrets.WIKI_PASS }}
+          WIKI_API_KEY: ${{ secrets.WIKI_API_KEY }}
+          TAVILY_API_KEY: ${{ secrets.TAVILY_API_KEY }}
+        run: python3 wiki_digest/digest.py

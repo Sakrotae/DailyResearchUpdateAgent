@@ -1,0 +1,2 @@
+# No third-party deps — uses stdlib only (curl via subprocess for HTTP).
+# python >= 3.9 required (zoneinfo is stdlib since 3.9).
